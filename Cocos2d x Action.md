@@ -117,7 +117,7 @@ smithSprite->runAction(spawnAction);
  ```
 ### 　
 ## Action CallBack
-콜백 함수는 말그대로 호출(Call)을 나중에(Back) 해주는 역할입니다. 콜백 함수는 따로 공부를 더 해야할 것 같구요, 여기서는 action이 끝나는 시점에 원하는 함수를 실행시켜주는 기능을 만들어 보겠습니다. 예를 들어, smithSprite를 옮긴 뒤에 노래가 나오게 하고 싶을 때 콜백 함수를 이용할 수 있습니다. 콜백 함수를 만들어서 앞에서 배운 Sequence에 넣으면 사용할 수 있습니다.
+Action이 끝나는 시점에 원하는 함수를 실행시켜주는 기능을 만들어 보겠습니다. 예를 들어, smithSprite를 옮긴 뒤에 노래가 나오게 하고 싶을 때 콜백 함수를 이용할 수 있습니다. 콜백 함수를 만들어서 앞에서 배운 Sequence에 넣으면 사용할 수 있습니다.
 
 auto callBackAction = CallFunc::create(CC_CALL_BACK_0(GameLayer::Function, this));
 의 형식으로 콜백 함수를 만들고 Sequence에 넣어주면 됩니다.
