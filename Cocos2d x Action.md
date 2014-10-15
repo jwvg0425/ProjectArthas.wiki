@@ -14,7 +14,7 @@ create 후 해당 스프라이트에 runAction으로 붙여주기만 하면 지�
 현재 위치에서 2초동안 좌표 (100, 100)으로 catSprite가 이동하는 예시입니다.
  ```C++
 Sprite* smithSprite = Sprite::create("smith.png");
-this->addChild(catSprite);
+this->addChild(smithSprite);
 
 auto action = MoveTo::create(2, Point(100, 100));
 smithSprite->runAction(action);
