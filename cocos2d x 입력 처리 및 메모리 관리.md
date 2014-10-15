@@ -187,7 +187,7 @@ _eventDispatcher->addEventListenerWithSceneGraphPriority(keyListener, this);
 
  keyboard, mouse를 포함한 모든 이벤트에 대한 내용은 http://www.cocos2d-x.org/wiki/EventDispatcher_Mechanism 문서에 자세히 잘 정리되어 있으니 이 문서를 참조하는 것도 좋다.
 
-2. Cocos2d-x의 자동 메모리 관리 시스템
+2. 자동 메모리 관리 시스템
 ===
 
 
