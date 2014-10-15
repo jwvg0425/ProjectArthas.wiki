@@ -3,7 +3,7 @@
 ## Action 기본
 Cocos2d-x에서 스프라이트를 움직이는 Action에 대해 알아보겠습니다.
 
-액션은 스프라이트 생성과 동일하게 애니메이션을 생성합니다. 아래와 같이 생성할 때는 어떤 움직임으로 움직일 것인지 Action Type을 지정해줘야 합니다. Action Type에 따라 다양한 움직임을 지정할 수 있습니다. Action에 필요한 인자들을 입력해주면 액션 생성이 끝납니다.
+액션은 스프라이트 생성과 비슷하게 생성합니다. 생성할 때는 어떤 움직임으로 움직일 것인지 Action Type을 지정해줘야 합니다. Action Type에 따라 다양한 움직임을 지정할 수 있습니다. Action에 필요한 인자들을 입력해주면 액션 생성이 끝납니다.
 
 auto action = (Action Type)::create((Arguments));
 
