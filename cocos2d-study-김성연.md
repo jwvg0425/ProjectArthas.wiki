@@ -17,8 +17,16 @@
   SimpleAudioEngine::getInstance()->preloadBackgroundMusic(const char *pszFilePath);
   SimpleAudioEngine::getInstance()->preloadEffect(const char *pszFilePath);
 ```
- - 사운드를 위한 메모리풀에 제한이 있으므로 더이상 사용하지 않을 사운드는 메모리 풀에서 제거해줘야한다
+ - 사운드를 위한 메모리풀에 제한이 있으므로 더 이상 사용하지 않을 사운드는 메모리 풀에서 제거해줘야한다
  - 배경음 같은 경우 stopBackgroundMusic(true)와 같이 전달하면 배경음악이 멈추면서 메모리 풀에서도 자동 제거 된다. 
- - 효과음은 
+ - 효과음은 SimpleAudioEngine::getInstance()->unloadEffect(const char *pszFilePath);를 통해 제거 한다. 
+
 ### 배경음
-* 
+* 배경음 출력의 방식은 아래와 같다
+```C++
+  SimpleAudioEngine::getInstance()->playBackgroundMusic(const char *pszFilePath);
+  SimpleAudioEngine::getInstance()->playBackgroundMusic(const char *pszFilePath, bool bLoop);
+```
+* 두 번째 함수의 매개변수 bLoop에 true를 전달해서 배경음을 반복할 수 있다. default는 false로 반복 되지 않음을 나타낸다.
+
+
