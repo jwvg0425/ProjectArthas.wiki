@@ -2,7 +2,6 @@
 
 NHN NEXT 2014년 게임 개발 프로젝트 팀 Arthas의 Wiki입니다.
 
-##목표는 Steam Greenlight로 출시 및 출시 첫달 수입 1000만원!!
 
 RULE
 ----
