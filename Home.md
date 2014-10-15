@@ -1,3 +1,7 @@
 # Arthas Wiki Home
 
 NHN NEXT 2014년 게임 개발 프로젝트 팀 Arthas의 Wiki입니다.
+
+회의록
+---
+[2014-10-15](https://github.com/jwvg0425/ProjectArthas/wiki/2014%EB%85%84-10%EC%9B%94-15%EC%9D%BC-%ED%9A%8C%EC%9D%98)
