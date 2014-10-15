@@ -96,6 +96,9 @@ Director::getInstance()->replaceScene(gameScene); //적당히 조건에 맞게 �
 씬은 cocos2d-x에서 가장 기본이 되는 화면이다. Node의 상속자들의 부모자식관계망에서 제일 꼭대기에 위치한다.
 Scene에는 직접 스프라이트같은걸 붙이지는 않는다. 세부적인 화면 형태는 Layer에서 결정하고, 그런 Layer들을 모아서 한번에 출력하는 컨테이너로 Scene을 사용하는게 편리하다.
 
+##Layer
+Layer도 Scene이랑 크게 다를것은 없으나 Scene과는 달리 여러개가 동시에 한 화면에 올릴 수 있기 때문에 각 분류에 따라 만들어지는 경향이 있다. 우리 프로젝트에서도 UI, Game, Background Layer들로 나누어서 각각 자신의 처리를 할 수 있게 하였다. 그리고 각 레이어들의 z축 값을 다르게 줘서 특정 레이어를 위에 특정 레이어를 아래 배치할 수도 있다.
+
 ```c++
 auto gameLayer = Layer::create(); //게임 레이어를 만들어줍니다.
 auto uiLayer = Layer::create(); //UI레이어도 만들어요
@@ -105,4 +108,7 @@ gameScene->addChild(uiLayer, 2); //z축 값을 2 로 줘서 들어간 ui레이�
 Director::runWithScene(gameScene); //이걸 디렉터한테 실행시킵니다.
 ```
 
-##Layer
+##Sprite
+실제 이미지가 올라가는 대부분의 노드가 Sprite이다. Sprite도 다른 Sprite를 자식노드로 가질 수 있기 때문에, 플레이어스프라이트에 장비스프라이트를 자식 노드로 붙여 계속 플레이어를 따라다니는 것처럼 만들어 줄 수 있다. 
+
+그리고 스프라이트는 여러장의 이미지들을 계속 변경하는 에니메이션을 추가하여 실제 움직이는 객체처럼 만들어 줄 수도 있다.
