@@ -1,8 +1,24 @@
-# coco2d-x에서 Sound와 View에 대한 내용입니다. 
+# cocos2d-x에서 Sound와 View에 대한 내용이다. 
 
 ## 1.Sound
 * Sound는 배경음과 효과음으로 나뉜다.
 
-  ### 배경음
+* cocos2d-x에서 Sound를 사용하기 위해서는 2가지 설정이 필요하다.
+```C++
+  #include "SimpleAudioEngine.h" 
 
+  using namespace CocosDenshion;
+```
+* Sound는 사용하기 전에 preload 할 수 있다. 
 
+ - preload의 장점은 출력할 때 로딩하지 않아 게임 중간에 로딩을 줄일 수 있다는 것이다. 방식은 아래와 같다
+
+```C++
+  SimpleAudioEngine::getInstance()->preloadBackgroundMusic(const char *pszFilePath);
+  SimpleAudioEngine::getInstance()->preloadEffect(const char *pszFilePath);
+```
+ - 사운드를 위한 메모리풀에 제한이 있으므로 더이상 사용하지 않을 사운드는 메모리 풀에서 제거해줘야한다
+ - 배경음 같은 경우 stopBackgroundMusic(true)와 같이 전달하면 배경음악이 멈추면서 메모리 풀에서도 자동 제거 된다. 
+ - 효과음은 
+### 배경음
+* 
