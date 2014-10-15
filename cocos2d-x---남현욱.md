@@ -1,6 +1,6 @@
 # cocos2d-x 남현욱 스터디 정리
 
-cocos2d-x 책에는 내용이 잘 나와있지 않지만 실제로 코딩하다보면 기능이 필요한 요소들을 중점적으로 정리했다.
+cocos2d-x 책에는 내용이 잘 나와있지 않지만 실제로 코딩하다보면 알아두어야 할 내용들을 중점적으로 정리했다.
 
 1. cocos2d-x에서의 입력 처리
 ===
@@ -115,6 +115,8 @@ EventListener를 추가하는 것에는 크게 두 가지 방법이 있는데, �
  }
  ```
 
+ keyboard 입력의 경우 key를 꾹 누르고 있는 경우에 대한 처리는 해주지 않으므로, 이런 경우는 onKeyPressed함수와 onKeyReleased함수를 적절히 조합하여 스스로 구현해야 한다.
+
 1-2. mouse 입력
 ---
 
@@ -188,4 +190,9 @@ mouse 입력 처리 등록도 keyboard랑 별반 다를 것은 없으나, mouse�
 
 
 keyboard, mouse를 포함한 모든 이벤트에 대한 내용은 http://www.cocos2d-x.org/wiki/EventDispatcher_Mechanism 문서에 자세히 잘 정리되어 있으니 이 문서를 참조하는 것도 좋다.
+
+2. Cocos2d-x의 자동 메모리 관리 시스템
+===
+
+
 
