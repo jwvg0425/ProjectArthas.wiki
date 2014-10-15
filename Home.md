@@ -8,4 +8,4 @@ NHN NEXT 2014년 게임 개발 프로젝트 팀 Arthas의 Wiki입니다.
 
 스터디 요약
 ---
-1주차
+[1주차](https://github.com/jwvg0425/ProjectArthas/wiki/1%EC%A3%BC%EC%B0%A8-%EC%8A%A4%ED%84%B0%EB%94%94)  
