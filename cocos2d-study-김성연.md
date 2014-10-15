@@ -12,6 +12,8 @@
 * Sound는 사용하기 전에 preload 할 수 있다. 
 * Sound는 setBackgroundMusicVolume, setEffectsVolume 등이 있지만 내부 구현이 되어 있지 않다. 
 - 따라서 게임 내부에서 사운드 조절이 필요하면 fmod등의 라이브러리를 사용하도록 하자. 
+- 작년 팀 중 fmod에 대한 내용을 정리해 놓은 것을 링크해 놓는다. 
+https://github.com/trizdreaming/oldboy/wiki/1%EC%A3%BC%EC%B0%A8-%ED%95%99%EC%8A%B5
 
  - preload의 장점은 출력할 때 로딩하지 않아 게임 중간에 로딩을 줄일 수 있다는 것이다. 방식은 아래와 같다
 
