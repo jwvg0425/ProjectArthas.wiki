@@ -23,3 +23,7 @@ DataManager* getDataManagerInstance();
 #define GET_STAGE_MANAGER() GameManager::getInstance()->getStageManagerInstance()
 #define GET_DATA_MANAGER() GameManager::getInstance()->getDataManagerInstance()
 ```
+
+> 관련 클래스
+
+[DataManager]( )
