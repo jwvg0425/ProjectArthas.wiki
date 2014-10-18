@@ -1,4 +1,3 @@
-
 ##GameManager
 
 게임 내의 모든 매니저들을 관리하고, 매니저로의 접근점을 제공하는 역할을 한다. 싱글톤 객체로 구현되어있다.
@@ -23,15 +22,4 @@ DataManager* getDataManagerInstance();
 #define GET_RESOURCE_MANAGER() GameManager::getInstance()->getResourceManagerInstance()
 #define GET_STAGE_MANAGER() GameManager::getInstance()->getStageManagerInstance()
 #define GET_DATA_MANAGER() GameManager::getInstance()->getDataManagerInstance()
-```
-
-> 멤버
-
-```C++
-static GameManager* m_pInstance;
-InputManager* m_pInputManager;
-EffectManager* m_pEffectManager;
-ResourceManager* m_pResourceManager;
-StageManager* m_pStageManager;
-DataManager* m_pDataManager;
 ```
