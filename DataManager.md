@@ -19,9 +19,9 @@
 * MODULE_BASE_WIDTH, MODULE_BASE_HEIGHT  
  모듈 하나의 너비와 높이가 얼마인지를 나타내는 값이다.
 
-> 구조체
+> 관련 자료형
 
-구조체의 모든 y좌표축은 cocos2d의 좌표계(위로 갈수록 y값이 증가하는 방식)을 따른다.
+아래 자료형들의 모든 y좌표축은 cocos2d의 좌표계(위로 갈수록 y값이 증가하는 방식)을 따른다.
 
 ```C++
 struct StageModuleData
