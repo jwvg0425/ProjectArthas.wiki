@@ -26,4 +26,8 @@ DataManager* getDataManagerInstance();
 
 > 관련 클래스
 
-[DataManager]( )
+[DataManager](https://github.com/jwvg0425/ProjectArthas/wiki/DataManager)  
+[EffectManager](https://github.com/jwvg0425/ProjectArthas/wiki/EffectManager)  
+[InputManager](https://github.com/jwvg0425/ProjectArthas/wiki/InputManager)  
+[ResourceManager](https://github.com/jwvg0425/ProjectArthas/wiki/ResourceManager)  
+[StageManager](https://github.com/jwvg0425/ProjectArthas/wiki/StageManager)  
