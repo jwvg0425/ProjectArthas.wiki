@@ -7,7 +7,7 @@ NHN NEXT 2014년 게임 개발 프로젝트 팀 Arthas의 Wiki입니다.
 RULE
 ----
 [코드 작성 규약](https://github.com/jwvg0425/ProjectArthas/wiki/%EC%BD%94%EB%93%9C-%EC%9E%91%EC%84%B1-%EA%B7%9C%EC%95%BD)  
-[출사표]  
+[출사표](https://github.com/jwvg0425/ProjectArthas/wiki/%EC%B6%9C%EC%82%AC%ED%91%9C)  
 [규칙](https://github.com/jwvg0425/ProjectArthas/wiki/%EA%B7%9C%EC%B9%99)  
 [빵점](https://github.com/jwvg0425/ProjectArthas/wiki/%EB%B9%B5%EC%A0%90-%EA%B8%B0%EB%A1%9D)
 
