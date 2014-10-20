@@ -1,4 +1,4 @@
-cocos2d-x에서 Sound와 View에 대한 내용이다. 
+cocos2d-x에서 Sound 대한 내용이다. 
 
 ## 1.Sound
 * Sound는 배경음과 효과음으로 나뉜다.
