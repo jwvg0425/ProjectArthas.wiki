@@ -56,7 +56,71 @@ int* const cAge = &levelArr[0];
 cAge++(x)
 ```
 
-###  함수에서의 const사용
+## 이중포인터에서의 const 사용
+- 이중 포인터에 오면 const의 사용 방법이 꽤 헷갈립니다.
+- 이중 포인터에서 const가 놓이는 위치는 총 3 곳입니다. 
+
+```c++
+//이중 포인터에 const 붙이기
+const int * const * const ppi;
+//1번       2번      3번
+```
+
+- 단일 포인터에 const 붙이던 것을 생각해 봅시다. const는 두 가지중 하나입니다. 
+  
+  포인터 자체를 상수로 하거나, 포인터가 가리키는 대상을 상수로 하거나. 
+
+- 위 const에 번호를 붙이겠습니다. 왼쪽부터 차례대로 1번 const, 2번 const, 3번 const입니다. 
+- 1번 const는 ppi가 가리키는 포인터가 가리키는 int 값을 상수화 합니다. (가리키는 대상 상수화)
+- 2번 const는 ppi가 가리키는 포인터를 상수화 합니다. (가리키는 대상 상수화)
+- 3번 const는 ppi 자신을 상수화 합니다. (자신 상수화)
+- 결국 단일 포인터의 const 사용의 확장입니다. 
+- 아래 예제가 굉장히 훌륭합니다. 
+
+```c++
+ 예 제 : ConstDblPointer
+#include <Turboc.h>
+ 
+void main()
+{
+     int i=5;
+     int *pi=&i;
+     const int *pci;
+     int * const cpi=&i;
+     const int * const cpci=&i;
+ 
+     // 일반 이중 포인터 - 모두 가능
+     int **ppi1=&pi;
+     ppi1++;
+     (*ppi1)++;
+     **ppi1=0;
+ 
+     // 상수 지시 포인터의 포인터
+     const int **ppi2=&pci;
+     ppi2++;
+     (*ppi2)++;
+//  **ppi2=0;      // 에러 : 최종 대상체(정수) 변경 불가
+ 
+     // 비상수 지시 상수 포인터의 포인터
+     int * const *ppi3=&cpi;
+     ppi3++;
+//  (*ppi3)++;     // 에러 : 중간 대상체(포인터) 변경 불가
+     **ppi3=0;
+ 
+     // 비상수 지시 비상수 포인터의 상수 포인터
+     int ** const ppi4=&pi;
+//  ppi4++;              // 에러 : 포인터 자체 변경 불가
+     (*ppi4)++;
+     **ppi4=0;
+ 
+     // 상수 지시 상수 포인터를 지시하는 상수 포인터 - 전부 에러
+     const int * const * const ppi5=&cpci;
+//  ppi5++;
+//  (*ppi5)++;
+//  **ppi5=0;
+}
+```
+##  함수에서의 const사용
 
 - effective c++의 수식어를 옮기자면 뭐니뭐니해도 가장 강력한 const의 용도는 함수 선언에 쓸 경우입니다. 
   
@@ -90,6 +154,9 @@ const int& foo();
      멤버 함수를 선언할 때 const를 붙여주는 경우 입니다. 이 경우 해당 함수 내부에서는 멤버 변수를 변경할 수 없습니다. 
 
      또 const 선언을 통해 클래스 멤버 함수중 무엇이 멤버변수를 변경할 수 있는 녀석인지 사용자가 알기 쉬워집니다. 
+
+  4. 함수 전체에 대해 const를 붙이는 경우( 무슨 말인지 모르겠습니다. effective c++에도 별다른 설명이 없습니다)
+
 
 const에 대한 설명을 다음으로 마칩니다.
 
