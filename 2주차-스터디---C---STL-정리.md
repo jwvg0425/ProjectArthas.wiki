@@ -84,7 +84,8 @@ int main()
 	}
 
 	//출력 결과: size: 5, capacity: 5
-	printf("\nsize: %d, capacity: %d\n", intVector.size(), intVector.capacity());
+	printf("\nsize: %d, capacity: %d\n",
+ 		intVector.size(), intVector.capacity());
 
 	//맨 끝 요소 4 삭제
 	intVector.pop_back();
@@ -96,7 +97,8 @@ int main()
 	}
 
 	//출력 결과: size: 4, capacity: 5
-	printf("\nsize: %d, capacity: %d\n", intVector.size(), intVector.capacity());
+	printf("\nsize: %d, capacity: %d\n", 
+		intVector.size(), intVector.capacity());
 
 	//맨 끝에 6,7 추가
 	intVector.push_back(6);
@@ -109,13 +111,16 @@ int main()
 	}
 
 	//출력 결과: size: 6, capacity: 7. capacity가 여유 있게 1 더 할당된 것을 확인 가능.
-	printf("\nsize: %d, capacity: %d\n", intVector.size(), intVector.capacity());
+	printf("\nsize: %d, capacity: %d\n", 
+		intVector.size(), intVector.capacity());
 
 	//vector 내용 삭제.
 	intVector.clear();
 	
-	//출력 결과: size: 0, capacity: 7. capacity는 그대로 유지된다.
-	printf("size: %d, capacity: %d\n", intVector.size(), intVector.capacity());
+	//출력 결과: size: 0, capacity: 7. 
+	//capacity는 그대로 유지된다.
+	printf("size: %d, capacity: %d\n", 
+		intVector.size(), intVector.capacity());
 
 	//출력 결과: is empty? YES
 	printf("is empty? %s\n", intVector.empty() ? "YES" : "NO");
