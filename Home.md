@@ -13,7 +13,7 @@ RULE
 
 수업
 ---
-[2014-10-22]()
+[2014-10-22](https://github.com/jwvg0425/ProjectArthas/wiki/10-22-%EC%88%98%EC%97%85)
 
 회의록
 ---
