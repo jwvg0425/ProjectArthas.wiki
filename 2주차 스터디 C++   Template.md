@@ -21,23 +21,23 @@ Swap 함수 구현하기
 template <typename T>
 void Swap(T &a, T &b)
 {
-　　T temp;
-　　temp = a;
-　　a = b;
-　　b = temp;
+    T temp;
+    temp = a;
+    a = b;
+    b = temp;
 }
 
 int main()
 {
-　　int a = 3, b = 4;
-　　double c = 1.2, d = 3.4;
-　　Swap(a, b);
-　　Swap(c, d);
-　　printf("a=%d,b=%d\n", a, b);
-　　printf("c=%f,d=%f\n", c, d);
+    int a = 3, b = 4;
+    double c = 1.2, d = 3.4;
+    Swap(a, b);
+    Swap(c, d);
+    printf("a=%d,b=%d\n", a, b);
+    printf("c=%f,d=%f\n", c, d);
 
-　　getchar();
-　　return 0
+    getchar();
+    return 0
 }
 ```
   
