@@ -135,7 +135,7 @@ void main()
 4. 함수 전체에 대해 const를 붙이는 경우 
 
 
-  - 함수의 반환 값에 쓰는 경우
+- 함수의 반환 값에 쓰는 경우(1)
 
 ```c++
 const int& foo();
@@ -143,19 +143,38 @@ const int& foo();
   - 반환 값에 const가 쓰이는 경우는 레퍼런스(참조값)나 포인터로 쓰일 때가 아니라면 별 의미가 없습니다. 
   - 반환 값에 const가 쓰이면 반환되는 레퍼런스가 상수로 취급 되고 변화 될 수 없음을 뜻합니다. 
 
-  - 매개 변수에 const가 쓰이는 경우는 지역 변수에 const를 사용하는 것과 동일합니다. 
 
-     함수 내에서 값을 변경할 수 없게 됩니다. 
+- 매개 변수에 const가 쓰이는 경우는 지역 변수에 const를 사용하는 것과 동일합니다. (2)
+
+     함수 내에서 값을 변경할 수 없게 됩니다. 예를 하나 보겠습니다.
 
 
 
-  - 멤버 함수에 쓰는 경우
+- 멤버 함수에 쓰는 경우(3)
  
      멤버 함수를 선언할 때 const를 붙여주는 경우 입니다. 이 경우 해당 함수 내부에서는 멤버 변수를 변경할 수 없습니다. 
 
      또 const 선언을 통해 클래스 멤버 함수중 무엇이 멤버변수를 변경할 수 있는 녀석인지 사용자가 알기 쉬워집니다. 
+ 
+     또 멤버 함수에 const를 붙이는 것으로 함수를 오버로딩 할 수도 있습니다. 
 
-  - 함수 전체에 대해 const를 붙이는 경우( 무슨 말인지 모르겠습니다. effective c++에도 별다른 설명이 없습니다)
+
+```c++
+//멤버함수 const 오버로딩의 예
+
+class TextBlock {
+public :
+const char& operator[] (std: :size_ t position) const  //상수 객체 에 대 한
+{ return text[position); } // operator []
+char& operator (std : : size_ t position) //비 상수 객체 에 대 한
+{ return text[position] ; }// operator []
+
+private :
+std : : string text ;
+};
+```
+
+ - 함수 전체에 대해 const를 붙이는 경우( 무슨 말인지 모르겠습니다. effective c++에도 별다른 설명이 없습니다)(4)
 
 
 ## const_cast에 대한 설명
