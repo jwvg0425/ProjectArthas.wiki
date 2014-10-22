@@ -148,6 +148,7 @@ template <> void Swap<double>(double &a, double &b)
 
 　특수화 함수를 표기하는 방법은 다음과 같다.  
   
+```C++
 template <> void Swap<double>(double &a, double &b)
-  
+```
 　이상 함수 템플릿에 관한 내용을 마감한다.  
