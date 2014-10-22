@@ -11,19 +11,17 @@ RULE
 [규칙](https://github.com/jwvg0425/ProjectArthas/wiki/%EA%B7%9C%EC%B9%99)  
 [빵점](https://github.com/jwvg0425/ProjectArthas/wiki/%EB%B9%B5%EC%A0%90-%EA%B8%B0%EB%A1%9D)
 
----
 수업
 ---
-
 [2014-10-22]()
 
----
 회의록
 ---
 [2014-10-15](https://github.com/jwvg0425/ProjectArthas/wiki/2014%EB%85%84-10%EC%9B%94-15%EC%9D%BC-%ED%9A%8C%EC%9D%98)  
 [2014-10-16](https://github.com/jwvg0425/ProjectArthas/wiki/2014%EB%85%84-10%EC%9B%94-16%EC%9D%BC-%ED%9A%8C%EC%9D%98)  
 [2014-10-20](https://github.com/jwvg0425/ProjectArthas/wiki/2014-10-20-%ED%9A%8C%EC%9D%98)  
 [2014-10-21](https://github.com/jwvg0425/ProjectArthas/wiki/2014-10-21-%ED%9A%8C%EC%9D%98%EB%A1%9D)
+[2014-10-22]()
 스터디 요약
 ---
 [1주차](https://github.com/jwvg0425/ProjectArthas/wiki/1%EC%A3%BC%EC%B0%A8-%EC%8A%A4%ED%84%B0%EB%94%94)  
