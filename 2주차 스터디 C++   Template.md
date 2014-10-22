@@ -15,7 +15,6 @@ Swap 함수 구현하기
 방법 4: 템플릿 사용하기  
   
 ```C++
-#include "stdafx.h"
 #include <stdlib.h>
 
 template <typename T>
@@ -27,7 +26,7 @@ void Swap(T &a, T &b)
     b = temp;
 }
 
-int main()
+void main()
 {
     int a = 3, b = 4;
     double c = 1.2, d = 3.4;
@@ -65,7 +64,7 @@ T cast(int s)
      return (T)s;
 }
 
-int main()
+void main()
 {
     unsigned i = cast<unsigned>(1234);
     double d = cast<double>(5678);
@@ -119,7 +118,7 @@ void main()
 　템플릿은 지금 당장 잘 컴파일되고 이상없이 동작하는 것처럼 보이더라도 타입이 바뀌면 어떻게 될지 장담할 수 없다. 완벽할 수는 없겠지만 템플릿은 가급적이면 많은 타입을 지원할 수 있도록 범용적인 코드를 작성해야 하며 템플릿의 인수로 사용될 클래스는 템플릿 본체가 요구하는 모든 기능을 지원해야 한다. 가장 이상적인 타입은 기본 타입인 int이므로 int와 똑같은 방식으로 동작하는 클래스를 만든다면 거의 안전하다.  
 
 ###  　
-##6. 특수화
+##6. 함수 템플릿 특수화
 　특수화는 앞서 배운 명시적 구체화의 연장선에서 이해하면 편할 것 같다. 특정 타입에 대해서만 다르게 동작하도록 하고 싶다면 이때는 특수화(Specialization)라는 기법을 사용한다.
   
 > Example 4
@@ -145,9 +144,128 @@ template <> void Swap<double>(double &a, double &b)
 }
 ```
 
-　특수화 함수를 표기하는 방법은 다음과 같다.  
+　이상 함수 템플릿에 관한 내용을 마무리하고, 클래스 템플릿에 대해 알아보자.
   
+###  　
+#클래스 템플릿
+##1. 클래스 템플릿 기본
+
+　함수 템플릿이 비슷한 모양의 함수들을 찍어내는 용도였다면, 클래스 템플릿은 클래스를 찍어내는 용도이다. 구조와 구현 알고리즘은 동일하되 멤버들의 타입만 다를 경우 사용 가능하다. 아래 예시로 확인해보자.
+
+> Example 1
+
 ```C++
-template <> void Swap<double>(double &a, double &b)
+#include <iostream>
+using namespace std;
+
+template <typename T>
+class PosValue
+{
+public:
+	PosValue(int ax, int ay, T av) : m_X(ax), m_Y(ay), m_Value(av) { }
+	void OutValue();
+private:
+	int m_X, m_Y;
+	T m_Value;
+};
+
+template <typename T>
+void PosValue<T>::OutValue()
+{
+	printf("x: %d, y: %d\n", m_X, m_Y);
+	cout << m_Value << endl;
+}
+
+void main()
+{
+	PosValue<int> iv(1, 1, 2);
+	PosValue<char> cv(5, 1, 'C');
+	PosValue<double> dv(30, 2, 3.14);
+	iv.OutValue();
+	cv.OutValue();
+	dv.OutValue();
+
+	getchar();
+	return;
+}
 ```
-　이상 함수 템플릿에 관한 내용을 마감한다.  
+　위 예시와 같이 클래스 생성자를 호출할 때 필요한 인수의 타입을 써야 한다. 함수 템플릿에서와 마찬가지로 클래스 템플릿도 단순한 선언에 불과하며 컴파일러는 이 템플릿의 모양을 기억해 두었다가 객체가 생성될 때 전달된 타입에 맞는 클래스 정의를 구체화한다. 만약 클래스 템플릿 선언만 있고 객체를 생성하지 않는다면 템플릿은 무시된다. 
+　  
+　Example 1은 클래스 전체에 관한 템플릿이 만들어진 경우인데, 클래스 안에 있는 하나의 함수에 대한 템플릿 또한 만들 수 있다. 사용은 함수 템플릿과 동일하게 사용하면 된다. 
+
+
+###  　
+##2. 비타입 인수(Nontype Argument)
+
+　앞의 템플릿 예시에서는 서로 다른 타입에 대해서만 템플릿을 사용했지만 타입이 아닌 상수를 템플릿 인수로 전달할 수도 있다.
+
+> Example 2
+
+```C++
+template <typename T, int N>
+class Sample
+{
+public:
+    ......
+private:
+    //인자로 받은 상수 N을 크기로 T타입 배열 만들 수 있다.
+    T arr[N];
+}
+```
+
+　템플릿 타입에 대한 디폴트 값을 설정할 수도 있는데 아래와 같이 사용할 수 있다. 
+```C++
+template <typename T=int>
+```
+
+###  　
+##3. 클래스 템플릿 특수화
+
+만약 특정 타입에 대해 미리 클래스 선언을 만들어 놓을 필요가 있다면 명시적 구체화를 할 수 있다. 예를 들어 float 타입의 SampleClass 클래스를 미리 정의해 두고 싶다면 다음과 같이 한다.
+```C++
+template <> class SampleClass<float>;
+```
+이 선언에 의해 컴파일러는 SampleClass<float> 클래스를 미리 생성한다. 설사 이런 타입의 객체를 당장 선언하지 않는다 하더라도 컴파일러는 클래스 선언과 클래스 소속의 멤버 함수들을 모두 구체화해 둘 것이다.
+
+###  　
+#템플릿 중첩
+
+템플릿의 인수열에 들어갈 수 있는 타입에는 특별한 제한이 없다. 기본 타입은 물론이고 클래스 타입도 템플릿의 인수열에 넣을 수 있다. 그렇다면 템플릿으로 만든 클래스도 분명히 타입의 일종이므로 다른 템플릿의 인수가 될 수 있다는 얘기인데 즉, 템플릿끼리 중첩될 수 있다. 클래스 또는 클래스 템플릿 안에 템플릿을 정의할 수 있으며 이 경우 멤버 템플릿이라고 한다. 클래스인 멤버 템플릿은 중첩된 클래스 템플릿이라고 한다.
+
+> Example 1
+
+아래 예제는 클래스 X 안에 클래스 Y가 중첩된 예시이다.
+
+```C++
+template <class T>
+class X
+{
+   template <class U>
+   class Y
+   {
+      U* u;
+   public:
+      Y();
+      U& Value();
+      void print();
+      ~Y();
+   };
+
+   Y<int> y;
+public:
+   X(T t) { y.Value() = t; }
+   void print() { y.print(); }
+};
+
+template <class T> 
+template <class U>
+X<T>::Y<U>::Y()
+{
+   cout << "X<T>::Y<U>::Y()" << endl;
+   u = new U();
+}
+    ......
+```
+
+
+이상 템플릿에 대한 내용을 마무리한다.
