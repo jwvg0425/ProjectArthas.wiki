@@ -2,8 +2,10 @@
 
 NHN NEXT 2014년 게임 개발 프로젝트 팀 Arthas의 Wiki입니다.
 
-[컨셉 기획서](https://github.com/jwvg0425/ProjectArthas/wiki/Robotopia-%EC%BB%A8%EC%85%89-%EA%B8%B0%ED%9A%8D%EC%84%9C)
----
+[컨셉 기획서](https://github.com/jwvg0425/ProjectArthas/wiki/Robotopia-%EC%BB%A8%EC%85%89-%EA%B8%B0%ED%9A%8D%EC%84%9C)  
+[세부 기획서](https://github.com/jwvg0425/ProjectArthas/wiki/%EC%84%B8%EB%B6%80-%EA%B8%B0%ED%9A%8D%EC%84%9C)  
+
+
 RULE
 ----
 [코드 작성 규약](https://github.com/jwvg0425/ProjectArthas/wiki/%EC%BD%94%EB%93%9C-%EC%9E%91%EC%84%B1-%EA%B7%9C%EC%95%BD)  
