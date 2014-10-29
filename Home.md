@@ -13,7 +13,7 @@ RULE
 
 수업
 ---
-[2014-10-22](https://github.com/jwvg0425/ProjectArthas/wiki/10-22-%EC%88%98%EC%97%85)
+[2014-10-22](https://github.com/jwvg0425/ProjectArthas/wiki/10-22-%EC%88%98%EC%97%85)  
 [2014-10-29 마일스톤 피드백](https://github.com/jwvg0425/ProjectArthas/wiki/%EB%A7%88%EC%9D%BC%EC%8A%A4%ED%86%A4-%ED%94%BC%EB%93%9C%EB%B0%B1)  
 
 회의록
