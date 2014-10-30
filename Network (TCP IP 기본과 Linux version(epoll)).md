@@ -50,20 +50,20 @@ sockfd : 주소를 지정하고자 하는 소켓 디스크립터
 sock_addr : 통신 방식과 주소 정보를 담은 구조체
 
 > //sockaddr 구조체는 다음과 같다. 
-> struct sockaddr
-> {
->    sa_family_t  sin_family;   // 주소체계(Address Family)
->    char         sa_data[14];  // 주소정보
-> };
+> struct sockaddr  
+> {  
+>    sa_family_t  sin_family;   // 주소체계(Address Family)  
+>    char         sa_data[14];  // 주소정보  
+> };  
  
 > //AF_INET(TCP, UDP)를 사용할 경우 sockaddr_in 구조체에 정보를 담아 sockaddr 구조체로 캐스팅한다.
-> struct sockaddr_in
-> {
->    sa_family_t     sin_family;  // 주소체계(Address Family)
->    unint16_t       sin_port;    // 16비트 PORT 번호
->    struct in_addr  sin_addr;    // 32비트 IP주소
->    char            sin_zero[8]; // 사용되지 않음
-> };
+> struct sockaddr_in  
+> {  
+>    sa_family_t     sin_family;  // 주소체계(Address Family)  
+>    unint16_t       sin_port;    // 16비트 PORT 번호  
+>    struct in_addr  sin_addr;    // 32비트 IP주소  
+>    char            sin_zero[8]; // 사용되지 않음  
+> };  
 
 addr_len : sock_addr 구조체의 크기
 
