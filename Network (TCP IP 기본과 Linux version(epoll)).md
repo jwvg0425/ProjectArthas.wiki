@@ -119,3 +119,174 @@ addr_len : serv_addr 구조체의 크기
 
 Return Value : 0이면 성공, -1이면 실패
 
+
+## 간단한 에코 서버
+
+클라이언트에서 전달한 메시지를 그대로 서버가 돌려주는 간단한 에코서버 예시를 살펴보겠다. 총 5번의 클라이언트 접속을 허용하는 형태로 작성되었다. 주고 받는 데이터 처리보다 위 함수들의 흐름과 실제 사용에 집중해서 코드를 읽기 바란다.
+
+```C++
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <unistd.h>
+#include <arpa/inet.h>
+#include <sys/socket.h>
+
+#define BUF_SIZE 1024
+
+void error_handling(char *message);
+
+int main(int argc, char *argv[])
+{
+	int serverSocket;
+	int clientSocket;
+
+	struct sockaddr_in serv_addr;
+	struct sockaddr_in clnt_addr;
+	socklen_t clnt_addr_size;
+
+	char message[BUF_SIZE];
+	int str_len, i;
+
+	if (argc != 2)
+	{
+		printf("Usage : %s <port>\n", argv[0]);
+		exit(1);
+	}
+
+	serverSocket = socket(PF_INET, SOCK_STREAM, 0);
+	if (serverSocket == -1)
+	{
+		error_handling("socket() error");
+	}
+
+	memset(&serv_addr, 0, sizeof(serv_addr));
+	serv_addr.sin_family = AF_INET;
+	serv_addr.sin_addr.s_addr = htonl(INADDR_ANY);
+	serv_addr.sin_port = htons(atoi(argv[1]));
+
+	if (bind(serverSocket, (struct sockaddr*) &serv_addr, sizeof(serv_addr)) == -1)
+	{
+		error_handling("bind() error");
+	}
+
+	if (listen(serverSocket, 5) == -1)
+	{
+		error_handling("listen() error");
+	}
+
+	clnt_addr_size = sizeof(clnt_addr);
+
+	for (i = 0; i < 5; i++)
+	{
+		clientSocket = accept(serverSocket, (struct sockaddr*)&clnt_addr, &clnt_addr_size);
+		if (clientSocket == -1)
+		{
+			error_handling("accept() error");
+		}
+		else
+		{
+			printf("Conneted Client %d \n", i + 1);
+		}
+	
+		while ((str_len = read(clientSocket, message, BUF_SIZE)) != 0)
+		{
+			write(clientSocket, message, str_len);
+		}
+	
+		close(clientSocket);
+	}
+	close(serverSocket);
+	return 0;
+}
+
+void error_handling(char* message)
+{
+	fputs(message, stderr);
+	fputc('\n', stderr);
+	exit(1);
+}
+```
+
+## 간단한 에코 클라이언트
+
+```C++
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <unistd.h>
+#include <arpa/inet.h>
+#include <sys/socket.h>
+
+#define BUF_SIZE 1024
+
+void error_handling(char *message);
+
+int main(int argc, char* argv[])
+{
+	int sock;
+	struct sockaddr_in serv_addr;
+	char message[BUF_SIZE];
+	int str_len;
+	int recv_len, recv_cnt;
+
+	if (argc != 3)
+	{
+		printf("Usage : %s <IP> <port>\n", argv[0]);
+		exit(1);
+	}
+
+	sock = socket(PF_INET, SOCK_STREAM, 0);
+	if (sock == -1)
+	{
+		error_handling("socket() error");
+	}
+
+	memset(&serv_addr, 0, sizeof(serv_addr));
+	serv_addr.sin_family = AF_INET;
+	serv_addr.sin_addr.s_addr = inet_addr(argv[1]);
+	serv_addr.sin_port= htons(atoi(argv[2]));
+
+	if (connect(sock, (struct sockaddr*)&serv_addr, sizeof(serv_addr)) == -1)
+	{
+		error_handling("connect() error!");
+	}
+	else
+	{
+		puts("Connected Success!!!");
+	}
+	
+	while (1)
+	{
+		fputs("Input message(Q to quit): ", stdout);
+		fgets(message, BUF_SIZE, stdin);
+
+		if (!strcmp(message, "q\n") || !strcmp(message, "Q\n"))
+			break;
+
+		str_len = write(sock, message, strlen(message));
+		
+		recv_len = 0;
+		while(recv_len < str_len)
+		{
+			recv_cnt = read(sock, &message[recv_len], BUF_SIZE - 1);
+			if (recv_cnt == -1)
+			{
+				error_handling("read() error!");
+			}
+			recv_len += recv_cnt;
+		}
+		message[recv_len] = 0;
+		printf("Message from server : %s \n", message);
+	}
+	close(sock);
+	return 0;
+}
+
+void error_handling(char *message)
+{
+	fputs(message, stderr);
+	fputc('\n', stderr);
+	exit(1);
+}
+```
