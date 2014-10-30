@@ -27,14 +27,14 @@ PF_LOCAL - 같은 시스템 내에서 프로세스끼리 통신
 PF_PACKET - Low level socket 인터페이스 이용  
 PF_IPX - IPX 노벨 프로토콜 사용  
 
-### type : 소켓의 데이터 전송방식에 대한 정보 전달
+> type : 소켓의 데이터 전송방식에 대한 정보 전달
 
 SOCK_STREAM - TCP/IP
 SOCK_DGRAM - UDP/IP
 
-### protocol : 특정 프로토콜 사용을 지정하기 위한 변수, 보통 0 값을 사용
+> protocol : 특정 프로토콜 사용을 지정하기 위한 변수, 보통 0 값을 사용
 
-### Return Value : 소켓 식별자(file descriptor 번호) 반환, -1이면 소켓 생성 실패
+> Return Value : 소켓 식별자(file descriptor 번호) 반환, -1이면 소켓 생성 실패
 
 ## 
 
