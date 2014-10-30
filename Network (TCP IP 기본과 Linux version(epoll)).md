@@ -12,30 +12,108 @@
 
 
 ## socket()
+앞서 언급한대로 소켓은 데이터 송수신에 사용할 수 있는 소프트웨어적인 장치이다. 이 소켓에 네트워크에 필요한 주소정보를 담기도 하고, 주고 받는 데이터를 쓰기(정확히는 입출렵 버퍼를 사용하지만)도 한다. 리눅스에서 사용되는 모든 개념이 파일이라는 논리적 구조를 가진 것처럼 소켓 역시 파일과 같이 읽고 쓸 수 있다. 그래서 네트워크 프로그래밍에서는 파일 입출력에서 사용한 것과 같이 read, write, close 시스템 콜을 사용해서 소켓을 다룬다. 하지만 함수가 같다고 작동이 꼭 파일IO와 같지는 않다. 실제로는 OS가 소켓에 맞는 오버로딩 함수를 제공한다. 아무튼 socket() 함수를 이용하면 file descriptor가 3번부터 배정(0은 standard input, 1은 standard output, 2는 standard error)되어 파일 입출력처럼 읽고 쓰고 닫을 수 있게 된다. 아래는 socket()함수 사용법이다. 
 
 ```C++
 #include <sys/socket.h>
 
 int socket(int domain, int type, int protocol);
 ```
+domain : 소켓이 사용할 프로토콜 체계(Protocol Family) 정보
 
-### domain : 소켓이 사용할 프로토콜 체계(Protocol Family) 정보
+> PF_INET - IPv4 인터넷 프로토콜 사용  
+> PF_INET6 - IPv6 인터넷 프로토콜 사용  
+> PF_LOCAL - 같은 시스템 내에서 프로세스끼리 통신  
+> PF_PACKET - Low level socket 인터페이스 이용  
+> PF_IPX - IPX 노벨 프로토콜 사용  
 
-PF_INET - IPv4 인터넷 프로토콜 사용  
-PF_INET6 - IPv6 인터넷 프로토콜 사용  
-PF_LOCAL - 같은 시스템 내에서 프로세스끼리 통신  
-PF_PACKET - Low level socket 인터페이스 이용  
-PF_IPX - IPX 노벨 프로토콜 사용  
+type : 소켓의 데이터 전송방식에 대한 정보 전달
 
-> type : 소켓의 데이터 전송방식에 대한 정보 전달
+> SOCK_STREAM - TCP/IP  
+> SOCK_DGRAM - UDP/IP
 
-SOCK_STREAM - TCP/IP
-SOCK_DGRAM - UDP/IP
+protocol : 특정 프로토콜 사용을 지정하기 위한 변수, 보통 0 값을 사용
 
-> protocol : 특정 프로토콜 사용을 지정하기 위한 변수, 보통 0 값을 사용
+Return Value : 소켓 식별자(file descriptor 번호) 반환, -1이면 소켓 생성 실패
 
-> Return Value : 소켓 식별자(file descriptor 번호) 반환, -1이면 소켓 생성 실패
+## bind()
+네트워크에서 두 소켓을 연결하기 위해서는 IP주소와 PORT번호를 지정해주어야 하는데 이때 사용하는 함수가 bind() 함수이다. 
 
-## 
+```C++
+#include <sys/socket.h>
 
-## 
+int bind(int sockfd, struct sockaddr* sock_addr, socklen_t addr_len);
+```
+
+sockfd : 주소를 지정하고자 하는 소켓 디스크립터
+
+sock_addr : 통신 방식과 주소 정보를 담은 구조체
+
+> //sockaddr 구조체는 다음과 같다. 
+> struct sockaddr
+> {
+>    sa_family_t  sin_family;   // 주소체계(Address Family)
+>    char         sa_data[14];  // 주소정보
+> };
+ 
+> //AF_INET(TCP, UDP)를 사용할 경우 sockaddr_in 구조체에 정보를 담아 sockaddr 구조체로 캐스팅한다.
+> struct sockaddr_in
+> {
+>    sa_family_t     sin_family;  // 주소체계(Address Family)
+>    unint16_t       sin_port;    // 16비트 PORT 번호
+>    struct in_addr  sin_addr;    // 32비트 IP주소
+>    char            sin_zero[8]; // 사용되지 않음
+> };
+
+addr_len : sock_addr 구조체의 크기
+
+Return Value : 0이면 bind 성공, -1이면 실패
+
+## listen()
+서버가 주소와 포트를 지정하고 클라이언트를 맞아들일 준비가 되었다면 클라이언트가 오기를 기다려야 한다. 그리고 클라이언트에서 연결 요청이 들어왔을 때 요청을 받아주는 함수가 listen() 함수이다. listen() 함수를 호출하면 OS 내부적으로 연결 요청을 차례대로 저장할 대기 큐(Queue)를 만드는데 listen() 함수는 요청을 받아 대기 큐에 넣기만 할 뿐, 실제적인 데이터 통신에는 관여하지 않는다.
+
+```C++
+#include <sys/socket.h>
+
+int listen(int socket, int type, int backlog);
+```
+
+socket : listen하며 대기할 소켓 디스크립터
+
+backlog : 대기 메시지 큐의 개수
+
+Return Value : 0이면 성공, -1이면 실패
+
+## accept()
+클라이언트의 연결 요청을 서버 쪽에서 받아들이고 클라이언트 소켓과 서버 소켓을 연결해 데이터를 주고 받을 수 있는 상황을 만든다. accept 이후에 소켓에 읽고 쓰기를 하면 TCP/IP 알고리즘에 의해 데이터를 주고 받게 된다.
+
+```C++
+#include <sys/socket.h>
+
+int accept(int socket, struct sockaddr* sock_addr, socklen_t* addr_len);
+```
+
+socket : 서버 소켓 디스크립터
+
+sock_addr : 클라이언트 주소 정보를 가지고 있는 구조체의 포인터
+
+addr_len : sock_addr이 가리키는 구조체의 크기
+
+Return Value : -1 이외의 값은 새로운 소켓(클라이언트 소켓) 디스크립터, -1은 accept() 실패
+
+## connect()
+connect() 함수는 클라이언트 측에서 서버 측으로 연결 요청을 할 때 사용된다. connect 함수가 호출되면 서버로 연결 요청 데이터가 전송되고, 서버에 의해 accept() 함수가 호출되면 서버 소켓과 클라이언트 소켓이 연결되어 데이터 통신이 가능해진다.
+
+```C++
+#include <sys/socket.h>
+
+int connect(int sockfd, struct sockaddr* serv_addr, socklen_t addr_len);
+```
+sockfd : 소켓(클라이언트) 디스크립터
+
+serv_addr : 서버 주소 정보 구조체에 대한 포인터
+
+addr_len : serv_addr 구조체의 크기
+
+Return Value : 0이면 성공, -1이면 실패
+
