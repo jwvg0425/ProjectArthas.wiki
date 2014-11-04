@@ -77,7 +77,7 @@ Return Value : 0이면 bind 성공, -1이면 실패
 ```C++
 #include <sys/socket.h>
 
-int listen(int socket, int type, int backlog);
+int listen(int socket, int backlog);
 ```
 
 socket : listen하며 대기할 소켓 디스크립터
