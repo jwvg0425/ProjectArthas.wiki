@@ -108,12 +108,12 @@ smithSprite->runAction(spawnAction);
 앞서 만든 Sequence를 5번 반복하는 예시입니다.
  ```C++
 auto repeatAction = Repeat::create(sequenceAction, 5);
-smithSprite->runAction(spawnAction);
+smithSprite->runAction(repeatAction);
  ```
 계속(영원히?) 반복하게 만들고 싶다면 RepeatForever를 쓸 수 있습니다.
  ```C++
 auto repeatForeverAction = RepeatForever::create(sequenceAction);
-smithSprite->runAction(spawnAction);
+smithSprite->runAction(repeatForeverAction);
  ```
 ### 　
 ## Action CallBack
