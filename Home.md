@@ -30,8 +30,8 @@ RULE
 [2014-11-04](https://github.com/jwvg0425/ProjectArthas/wiki/2014-11-04)   
 [2014-11-11](https://github.com/jwvg0425/ProjectArthas/wiki/2014-11-11)  
 [2014-11-13](https://github.com/jwvg0425/ProjectArthas/wiki/2014-11-13)  
-[2014-11-17](https://github.com/jwvg0425/ProjectArthas/wiki/11-17-%ED%9A%8C%EC%9D%98%EB%A1%9D)
-
+[2014-11-17](https://github.com/jwvg0425/ProjectArthas/wiki/11-17-%ED%9A%8C%EC%9D%98%EB%A1%9D)  
+[2014-11-18](https://github.com/jwvg0425/ProjectArthas/wiki/%EC%A7%A7%EA%B3%A0-%EA%B5%B5%EA%B2%8C-%ED%9A%8C%EC%9D%98-11-18-%ED%95%98%EC%A7%80%EB%A7%8C-2%EC%8B%9C%EA%B0%84-%EA%B1%B8%EB%A6%BC)
 스터디 요약
 ---
 [1주차](https://github.com/jwvg0425/ProjectArthas/wiki/1%EC%A3%BC%EC%B0%A8-%EC%8A%A4%ED%84%B0%EB%94%94)  
