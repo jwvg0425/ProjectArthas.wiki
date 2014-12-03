@@ -36,7 +36,7 @@ RULE
 [2014-11-25](https://github.com/jwvg0425/ProjectArthas/wiki/2014-11-25-%ED%9A%8C%EC%9D%98%EB%A1%9D-%ED%9A%8C%EC%9D%98%EB%A1%9D-%EC%93%B0%EA%B8%B0-%EC%96%B4%EB%A0%B5%EB%8B%A4)  
 [2014-11-26](https://github.com/jwvg0425/ProjectArthas/wiki/2014-11-26-%ED%9A%8C%EC%9D%98%EB%A1%9D)   
 [2014-12-02](https://github.com/jwvg0425/ProjectArthas/wiki/2014-12-02-%ED%9A%8C%EC%9D%98)  
-[2014-12-03](https://github.com/jwvg0425/ProjectArthas/wiki/2014-12-03-%ED%9A%8C%EC%9D%98-(%EC%95%84%EC%9D%B4%ED%85%9C-%EA%B3%84%EC%82%B0%EC%8B%9D))    
+[2014-12-03(아이템계산식)](https://github.com/jwvg0425/ProjectArthas/wiki/2014-12-03-%ED%9A%8C%EC%9D%98-(%EC%95%84%EC%9D%B4%ED%85%9C-%EA%B3%84%EC%82%B0%EC%8B%9D))    
 
 스터디 요약
 ---
