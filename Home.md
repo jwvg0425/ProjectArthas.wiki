@@ -34,10 +34,9 @@ RULE
 [2014-11-17](https://github.com/jwvg0425/ProjectArthas/wiki/11-17-%ED%9A%8C%EC%9D%98%EB%A1%9D)  
 [2014-11-18](https://github.com/jwvg0425/ProjectArthas/wiki/%EC%A7%A7%EA%B3%A0-%EA%B5%B5%EA%B2%8C-%ED%9A%8C%EC%9D%98-11-18-%ED%95%98%EC%A7%80%EB%A7%8C-2%EC%8B%9C%EA%B0%84-%EA%B1%B8%EB%A6%BC)  
 [2014-11-25](https://github.com/jwvg0425/ProjectArthas/wiki/2014-11-25-%ED%9A%8C%EC%9D%98%EB%A1%9D-%ED%9A%8C%EC%9D%98%EB%A1%9D-%EC%93%B0%EA%B8%B0-%EC%96%B4%EB%A0%B5%EB%8B%A4)  
-[2014-11-26](https://github.com/jwvg0425/ProjectArthas/wiki/2014-11-26-%ED%9A%8C%EC%9D%98%EB%A1%9D) 
-
-[2014-12-02](https://github.com/jwvg0425/ProjectArthas/wiki/2014-12-02-%ED%9A%8C%EC%9D%98)
-[2014-12-03](https://github.com/jwvg0425/ProjectArthas/wiki/2014-12-03-%ED%9A%8C%EC%9D%98-(%EC%95%84%EC%9D%B4%ED%85%9C-%EA%B3%84%EC%82%B0%EC%8B%9D))  
+[2014-11-26](https://github.com/jwvg0425/ProjectArthas/wiki/2014-11-26-%ED%9A%8C%EC%9D%98%EB%A1%9D)   
+[2014-12-02](https://github.com/jwvg0425/ProjectArthas/wiki/2014-12-02-%ED%9A%8C%EC%9D%98)  
+[2014-12-03](https://github.com/jwvg0425/ProjectArthas/wiki/2014-12-03-%ED%9A%8C%EC%9D%98-(%EC%95%84%EC%9D%B4%ED%85%9C-%EA%B3%84%EC%82%B0%EC%8B%9D))    
 
 스터디 요약
 ---
