@@ -37,6 +37,7 @@ RULE
 [2014-11-26](https://github.com/jwvg0425/ProjectArthas/wiki/2014-11-26-%ED%9A%8C%EC%9D%98%EB%A1%9D)   
 [2014-12-02](https://github.com/jwvg0425/ProjectArthas/wiki/2014-12-02-%ED%9A%8C%EC%9D%98)  
 [2014-12-03 (아이템계산식)](https://github.com/jwvg0425/ProjectArthas/wiki/2014-12-03-%ED%9A%8C%EC%9D%98-(%EC%95%84%EC%9D%B4%ED%85%9C-%EA%B3%84%EC%82%B0%EC%8B%9D))    
+[2014-12-09 (아이템, 스킬, 몬스터)](https://github.com/jwvg0425/ProjectArthas/wiki/2014-12-09(%EC%95%84%EC%9D%B4%ED%85%9C,-%EC%8A%A4%ED%82%AC,-%EB%AA%AC%EC%8A%A4%ED%84%B0))   
 
 스터디 요약
 ---
