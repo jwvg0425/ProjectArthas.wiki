@@ -2,6 +2,7 @@
 
 NHN NEXT 2014년 게임 개발 프로젝트 팀 Arthas의 Wiki입니다.
 
+[최종 보고서](https://github.com/jwvg0425/ProjectArthas/wiki/%EB%B3%B4%EA%B3%A0%EC%84%9C)  
 [[컨셉 기획서]]  
 [[세부 기획서]]
 RULE
