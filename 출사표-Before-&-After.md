@@ -2,7 +2,7 @@
 STEAM 출시 Green Light 통과, 첫 달 수입, 1천만 원  
 
 # 개인 출사표  
-* 김성연  
+김성연  
 
 >Before   
 
