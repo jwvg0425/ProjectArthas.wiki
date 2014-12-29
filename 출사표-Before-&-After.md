@@ -1,6 +1,7 @@
 #팀 출사표  
 
 * Before
+
 >1. STEAM 출시 Green Light 통과
 
 >2. 첫 달 수입, 1천만 원  
