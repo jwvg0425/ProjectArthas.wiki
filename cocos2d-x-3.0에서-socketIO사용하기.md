@@ -25,6 +25,8 @@ m_Client->emit("attack", data);
 
 ## 기타
 * url은 http붙여도 되고 안붙여도된다. 알아서 파싱 
-"std::string url = "http://10.70.21.113:9090/";"
+```c++
+std::string url = "http://10.70.21.113:9090/";
+```
 * connect하면 clientSocket을 생성하면서 그 포인터를 넘겨준다.
 	m_Client = _SocketIO::connect(*this, url);
