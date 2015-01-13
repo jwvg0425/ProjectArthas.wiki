@@ -2,8 +2,7 @@
 * 매우 편리한 네트워크 연결 라이브러리 (알아서 검색)
 
 ## 예제 코드 
-[cpp](http://yobi.navercorp.com/byungdori/line_landraw_client/code/master/LandrawRemake/Classes/NetworkManager.cpp)
-[header](http://yobi.navercorp.com/byungdori/line_landraw_client/code/master/LandrawRemake/Classes/NetworkManager.h)
+http://qiita.com/kuuki_yomenaio/items/c25477c9394c1709019b
 ## node js 최신버전은 윈도우 8.1에서 안돌아간다. 
 http://stackoverflow.com/questions/25103499/cant-start-npm-on-windows-8-error-enoent-stat-c-users-user-appdata-roaming
 ## handshake 문제
