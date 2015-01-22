@@ -1,9 +1,9 @@
 ## EventDriven  
 1. [이벤트 드리븐 이해](https://msdn.microsoft.com/en-us/library/ms533023(v=vs.85).aspx)
 2. 이벤트 드리븐으로 클래스간 통신을 했을 때 장점
-* 불필요한 중간다리 클래스가 없어진다.
-* 불필요한 커플링 삭제된다.
-* 가독성이 더 좋아진다.
+  * 불필요한 중간다리 클래스가 없어진다.
+  * 불필요한 커플링 삭제된다.
+  * 가독성이 더 좋아진다.
 
 ## customEvent로 EventDriven구현 가능
 1. customEvent 통신 방법  
