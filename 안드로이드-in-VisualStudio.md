@@ -14,7 +14,8 @@ https://developer.nvidia.com/nvidia-nsight-tegra         무료
  
 
 3. cocos2d-x 2.x 프로젝트를 Visual Sutdio에서 어떻게 쉽게 설정하는지 자세하게 알려주고 있습니다.
-http://visualgdb.com/tutorials/android/cocos2dx/simplegame/ 뭐 정리하면 cocos2d-x  용  android 프로젝트를 불러와서 NDK_MODULE_PATH  만 설정해주면 visual studio에서 바로 APK를 빌드해서 USB에 연결된 기기에 deploy해서 실시간으로 debug를 수행할 수있습니다. 윈도우 버젼 debug나 안드로이드 버젼 debug나 큰 차이 없이 개발합니다.
+http://visualgdb.com/tutorials/android/cocos2dx/simplegame/ 
+뭐 정리하면 cocos2d-x  용  android 프로젝트를 불러와서 NDK_MODULE_PATH  만 설정해주면 visual studio에서 바로 APK를 빌드해서 USB에 연결된 기기에 deploy해서 실시간으로 debug를 수행할 수있습니다. 윈도우 버젼 debug나 안드로이드 버젼 debug나 큰 차이 없이 개발합니다.
  
  
 4. 정리하면 Visual studio 솔루션하나에  기존처럼 win32 용 cocos2d-x 프로젝트에 visualGDB용 프로젝트하나를 추가 할수가 있습니다.  즉 무슨말이야...  평소 개발은 총알같이 window환경에서 개발하고 디버깅하다가, 어느순간
