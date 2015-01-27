@@ -10,7 +10,7 @@ https://developer.nvidia.com/nvidia-nsight-tegra         무료
 
  
 2. eclipse에서 APK를 필드할수있는 모든 환경이 갖추어져있긴하나.. eclipse에서 실시간 디버깅및 APK를 장비에 설치하는게 그렇게 쉽고 용이하지는 않습니다. visualGDB 라는 visual studio plugin을 구입하면 (v3 에서 vgagent.exe를 강제로 막고 지워버려서 설치시부터 조심해야함)  http://visualgdb.com/     
- # 128 유로 라... 가격이 조금 나갑니다.
+-- 128 유로 라... 가격이 조금 나갑니다.
  
 
 3. cocos2d-x 2.x 프로젝트를 Visual Sutdio에서 어떻게 쉽게 설정하는지 자세하게 알려주고 있습니다.
