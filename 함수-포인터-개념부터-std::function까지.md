@@ -89,13 +89,14 @@
   void foo(){}
   int main()
   {
-
+     //대입
      void(*fPtr1)() = &foo;            //일반 함수 포인터
      void(*fPtr2)() = &World::Open;    //클래스 멤버 함수 포인터. 
      //클래스의 네임스페이스 설정이 안되어 있으나 static이므로 접근 가능
      void(*fPtr3)() = &World::Close;   //함수 포인터 소속 불명으로 타입이 다름
      void(World::*fPtr4)() = &World::Close; //함수의 소속을 명시하면 OK
 
+     //호출
      fPtr4();                          //하지만 인스턴스에 바인딩 되지 않으면 에러
      World earth; 
      earth.fPtr4();                   //earth 내부의 멤버함수 fptr4를 찾기때문에 불가능
