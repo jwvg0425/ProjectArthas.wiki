@@ -64,9 +64,9 @@
    ```
   - 실제 퀵소트 호출
   ```C++
-     int ar[]={34,25,27,19,4,127,9,629,18,7,9,165};
-     qsort(ar,sizeof(ar)/sizeof(ar[0]),sizeof(int),compare);
-     for (int i=0;i<sizeof(ar)/sizeof(ar[0]);i++) {
-          printf("%d번째 = %d\n",i,ar[i]);
-     }
+  int ar[]={34,25,27,19,4,127,9,629,18,7,9,165};
+  qsort(ar,sizeof(ar)/sizeof(ar[0]),sizeof(int),compare);
+  for (int i=0;i<sizeof(ar)/sizeof(ar[0]);i++) {
+       printf("%d번째 = %d\n",i,ar[i]);
+  }
   ```
