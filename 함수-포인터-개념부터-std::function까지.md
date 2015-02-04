@@ -160,6 +160,7 @@
 3. 클래스 멤버함수의 경우 this를 바인딩해서 쉽게 사용가능
   - reference_wrapper를 사용하여 인스턴스를 참조로 넘겨야 복사가 발생하지 않는다고 한다.(잘 모르겠음)
   - 예시
+
      ```C++
     BindTest bt;
     auto f2 = bind(&BindTest::MemberFunc, std::ref(bt), _1);
