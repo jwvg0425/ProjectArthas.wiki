@@ -157,6 +157,15 @@
    }
     ```
 
+3. 클래스 멤버함수의 경우 this를 바인딩해서 쉽게 사용가능
+  - reference_wrapper를 사용하여 인스턴스를 참조로 넘겨야 복사가 발생하지 않는다고 한다.(잘 모르겠음)
+  - 예시
+     ```C++
+    BindTest bt;
+    auto f2 = bind(&BindTest::MemberFunc, std::ref(bt), _1);
+    f2(10);  // bt.MemberFunc(10);
+     ```
+
 ## 함수 객체 (functor)
 1. 객체를 함수처럼 사용하는 것
   - 객체의 식별자를 함수 이름처럼 : ()연산자를 오버로딩
@@ -164,14 +173,3 @@
 2. 함수 포인터와 차이점
   - 멤버 변수, 멤버 함수를 가질 수 있다.
   - template 클래스로 범용적으로 사용할 수 있다.
-3. 예제   
-
-  ```c++
-  struct Functor
-  {
-     bool operator()(int a, int b)
-     {
-          return a < b;
-     }
-  }
-  ```
