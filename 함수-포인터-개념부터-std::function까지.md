@@ -31,8 +31,8 @@
   ```c++
   int(**funcPPtr)(int); //일단 이건데 불편, 위에도 마찬가지
   typedef int(*FUNCPTR)(int); //함수 포인터 타입을 typedef로 정의하고(정의 형식 주의)
-  FUNCPTR* funcPPtr //이렇게나
-  FUNCPTR funcPtr[MAX_FUNC_NUM] //이렇게 사용하는 것이 가독성이 높다.
+  FUNCPTR* funcPPtr; //이렇게나
+  FUNCPTR funcPtr[MAX_FUNC_NUM]; //이렇게 사용하는 것이 가독성이 높다.
   ```
 
 ## 함수 포인터의 의미
