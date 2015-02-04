@@ -88,11 +88,11 @@
      void(*fPtr1)() = &foo;            //일반 함수 포인터
      void(*fPtr2)() = &World::Open;    //클래스 멤버 함수 포인터. 
      //클래스의 네임스페이스 설정이 안되어 있으나 static이므로 접근 가능
-     void(*fptr3)() = &World::Close;   //컴파일 에러
-     void(World::*fptr4)() = &World::Close; //함수의 소속을 명시하면 에러가 나지 않는다.
-     fptr4();                          //하지만 인스턴스에 바인딩 되지 않으면 에러
+     void(*fPtr3)() = &World::Close;   //컴파일 에러
+     void(World::*fPtr4)() = &World::Close; //함수의 소속을 명시하면 OK
+     fPtr4();                          //하지만 인스턴스에 바인딩 되지 않으면 에러
      World earth; 
-     earth.function4();                //간단한 사용방법
-     (earth.*function4)();             //원칙적 사용방법
+     earth.fPtr4();                   //간단한 사용방법
+     (earth.*fPtr4)();                //원칙적 사용방법
   }
   ```
