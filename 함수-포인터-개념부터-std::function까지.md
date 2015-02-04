@@ -46,4 +46,27 @@
   - 호출할 함수가 외부 모듈(DLL)에 있는 경우, 동적 연결하려면 함수 포인터 사용해야한다. 
 
 
-
+## 함수 인자 사용하기
+1. 예제 : 퀵소트
+  - 퀵소트 형식  
+  ```C++
+    void qsort(void *base, size_t num, size_t width,
+    int ( *compare )(const void *, const void *));
+  ```
+  - compare 함수
+  ```C++
+int compare(const void *a, const void *b)
+{
+     if (*(int *)a == *(int *)b) return 0;
+     if (*(int *)a > *(int *)b) return 1;
+     return -1;
+}
+   ```
+  - 실제 퀵소트 호출
+  ```C++
+     int ar[]={34,25,27,19,4,127,9,629,18,7,9,165};
+     qsort(ar,sizeof(ar)/sizeof(ar[0]),sizeof(int),compare);
+     for (int i=0;i<sizeof(ar)/sizeof(ar[0]);i++) {
+          printf("%d번째 = %d\n",i,ar[i]);
+     }
+  ```
