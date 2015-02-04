@@ -122,14 +122,15 @@
 1. 일련의 인자들을 함수에 바인딩시킨 함수 객체를 반환하는 함수 템플릿
   - std::bind(함수 포인터, 인자...);   
   - 예시   
+
     ```C++
-    void show_text(const string& t)
-   {
-       cout << "TEXT: " << t << endl;
-   }
-   // show_text 함수에 "Bound function"이라는 문자열을 바인딩시킨
-   // function<void ()> 타입을 반환한다.
-   function <void ()> f = std::bind(show_text, "Bound function");
+      void show_text(const string& t)
+     {
+         cout << "TEXT: " << t << endl;
+     }
+     // show_text 함수에 "Bound function"이라는 문자열을 바인딩시킨
+     // function<void ()> 타입을 반환한다.
+     function <void ()> f = std::bind(show_text, "Bound function");
     ```
 2. std::placeHolder를 활용하여 추가 인수 bind
   - bind의 인자 대신 std::placeHolders::_1, _2, _3... _N을 입력
@@ -164,6 +165,7 @@
   - 멤버 변수, 멤버 함수를 가질 수 있다.
   - template 클래스로 범용적으로 사용할 수 있다.
 3. 예제   
+
   ```c++
   struct Functor
   {
