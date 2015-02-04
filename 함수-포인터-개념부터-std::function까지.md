@@ -72,5 +72,5 @@
   ```
 
 ## 클래스 멤버함수의 함수 포인터
-1. 이전 static관련 스터디 참조
+1. 이전 static관련 스터디 [참조](https://github.com/jwvg0425/ProjectArthas/wiki/%EA%B9%80%EC%97%B0%EC%9A%B0-2%EC%A3%BC%EC%B0%A8-%EC%8A%A4%ED%84%B0%EB%94%94)
 2. 
