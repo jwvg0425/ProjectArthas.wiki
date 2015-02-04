@@ -73,8 +73,10 @@
 
 ## 클래스 멤버함수의 함수 포인터
 1. 클래스 내부에 있는 메소드, 멤버함수들을 함수 포인터로 사용하고 싶을때.
-2. 일반 함수는 말하자면 Static 함수이다. 멤버함수는 this에 의존적이다. [참조](https://github.com/jwvg0425/ProjectArthas/wiki/%EA%B9%80%EC%97%B0%EC%9A%B0-2%EC%A3%BC%EC%B0%A8-%EC%8A%A4%ED%84%B0%EB%94%94)
-  - 멤버함수와 일반 함수의 차이점
+2. 기존 C의 함수들은 정적(Static)함수로, 소속이나 사용 인스턴스와 무관하게 사용되었다.
+3. 하지만 클래스의 멤버함수들은 Class 이름을 네임스페이스로, 인스턴스에 의존적으로 사용되므로 차이가 있다. 
+4. 예전 스터디 static부분[참조](https://github.com/jwvg0425/ProjectArthas/wiki/%EA%B9%80%EC%97%B0%EC%9A%B0-2%EC%A3%BC%EC%B0%A8-%EC%8A%A4%ED%84%B0%EB%94%94)
+5. 실제 코드로 보는 일반/멤버함수 포인터의 차이점과 사용방법 예시
   ```C++
   class World
   {
