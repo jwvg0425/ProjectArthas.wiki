@@ -72,5 +72,27 @@
   ```
 
 ## 클래스 멤버함수의 함수 포인터
-1. 이전 static관련 스터디 [참조](https://github.com/jwvg0425/ProjectArthas/wiki/%EA%B9%80%EC%97%B0%EC%9A%B0-2%EC%A3%BC%EC%B0%A8-%EC%8A%A4%ED%84%B0%EB%94%94)
-2. 
+1. 일반 함수는 말하자면 Static 함수이다. 멤버함수는 this에 의존적이다. [참조](https://github.com/jwvg0425/ProjectArthas/wiki/%EA%B9%80%EC%97%B0%EC%9A%B0-2%EC%A3%BC%EC%B0%A8-%EC%8A%A4%ED%84%B0%EB%94%94)
+  - 멤버함수와 일반 함수의 차이점
+  ```C++
+  class World
+  {
+   public:
+     void Close() {}
+     static void Open() {}
+  };
+
+  void foo(){}
+  int main()
+  {
+     void(*fPtr1)() = &foo;            //일반 함수 포인터
+     void(*fPtr2)() = &World::Open;    //클래스 멤버 함수 포인터. 
+     //클래스의 네임스페이스 설정이 안되어 있으나 static이므로 접근 가능
+     void(*fptr3)() = &World::Close;   //컴파일 에러
+     void(World::*fptr4)() = &World::Close; //함수의 소속을 명시하면 에러가 나지 않는다.
+     fptr4();                          //하지만 인스턴스에 바인딩 되지 않으면 에러
+     World earth; 
+     earth.function4();                //간단한 사용방법
+     (earth.*function4)();             //원칙적 사용방법
+  }
+  ```
