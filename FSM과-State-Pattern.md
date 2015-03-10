@@ -61,7 +61,7 @@ private:
 ```
 
 ### Game에서 FSM
-![](http://www.voidinspace.com/wp-content/uploads/2013/04/CharacterStateMachine-560x340.png)
+![](http://habr.habrastorage.org/post_images/97e/f08/6e4/97ef086e43b41767a558704e994af27d.png)
 - 이걸 switch case로 작성한다고 상상해보자
 
   - 이런 구현방식은 상태가 많아지고 조건이 복잡해 진다면 코드가 지나치게 길어지고 유지보수에 어려움을 겪을 수 있다.
