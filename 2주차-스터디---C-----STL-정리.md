@@ -52,7 +52,7 @@ std::vector<T> name(n);
 
 * empty
 
-  empty는 vector에 요소가 하나도 들어있지 않은 경우 true를, 그렇지 않은 경우 false를 리턴한다. size가 0인지를 비교하는 것보다 empty를 사용하는 쪽이 더 성능이 좋기 때문에 vector가 비어있는지 검사를 하고 싶을 때는 empty를 사용하는 쪽이 권장된다.
+  empty는 vector에 요소가 하나도 들어있지 않은 경우 true를, 그렇지 않은 경우 false를 리턴한다. size가 0인지를 비교하는 것보다 empty를 사용하는 쪽이 코드가 간결하기 때문에 empty 함수를 쓰는게 권장된다.
 
 * clear
 
